@@ -1,0 +1,47 @@
+{
+  "weight_loss": {
+    "title": "Weight management (general)",
+    "breakfast": "High protein: eggs, oats with fruit, or yogurt; limit sugary drinks.",
+    "lunch": "Plenty of vegetables, lean protein (chicken, dal, fish), whole grains.",
+    "dinner": "Smaller portion than lunch; soup + salad + protein; avoid late heavy meals.",
+    "snacks": "Nuts in small amounts, fruit, roasted chickpeas; avoid fried and sugary snacks.",
+    "hydration": "Water first; limit juice and soda.",
+    "note": "This is general education only—not a personalized diet. Consult a dietitian or doctor."
+  },
+  "diabetes": {
+    "title": "Blood sugar–friendly pattern (general)",
+    "breakfast": "Low glycemic index carbs in small portions; protein with meals; avoid sweet beverages.",
+    "lunch": "Non-starchy vegetables, legumes or lean protein, controlled rice/roti portion if advised.",
+    "dinner": "Similar to lunch; monitor timing with any medication your doctor prescribed.",
+    "snacks": "Small portions; pair carbs with protein; track what spikes your glucose.",
+    "hydration": "Water; sugar-free options; confirm juice limits with your clinician.",
+    "note": "Not medical advice. Follow your doctor or certified diabetes educator’s plan."
+  },
+  "heart_healthy": {
+    "title": "Heart-friendly pattern (general)",
+    "breakfast": "Oats, fruit, low-salt options; limit processed meats.",
+    "lunch": "Vegetables, fish or legumes, whole grains; watch portion size.",
+    "dinner": "Grilled or baked protein, salad, minimal added salt.",
+    "snacks": "Unsalted nuts, fruit; avoid deep-fried snacks.",
+    "hydration": "Water; limit sugary drinks and excess caffeine.",
+    "note": "Not cardiac advice—follow your cardiologist or GP if you have heart disease."
+  },
+  "vegetarian": {
+    "title": "Vegetarian balanced plate (general)",
+    "breakfast": "Protein: paneer, tofu, dal, or yogurt with whole grains.",
+    "lunch": "Rajma/chana + roti or rice + plenty of vegetables.",
+    "dinner": "Lighter protein + soup/salad; ensure B12 and iron sources per clinician advice.",
+    "snacks": "Sprouts, fruit, nuts (if allowed).",
+    "hydration": "Water and buttermilk (if suitable).",
+    "note": "Personal needs vary—dietitian can tailor iron, B12, and protein."
+  },
+  "fitness": {
+    "title": "Active lifestyle (general)",
+    "breakfast": "Balanced macros before heavy training if tolerated; hydrate.",
+    "lunch": "Carbs + protein for recovery after midday workouts.",
+    "dinner": "Lean protein and vegetables; enough calories for your training load.",
+    "snacks": "Pre/post workout: banana, protein yogurt, or nuts as appropriate.",
+    "hydration": "Electrolytes only if needed for long/intense sessions.",
+    "note": "Adjust to your goals and any conditions—ask a professional when unsure."
+  }
+}

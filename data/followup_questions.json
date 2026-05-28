@@ -1,0 +1,12 @@
+{
+  "questions": [
+    "How many days have you had these symptoms?",
+    "Do you have a measured fever or chills?",
+    "Any trouble breathing, chest pain, or dizziness?",
+    "Any recent travel, new foods, or sick contacts?",
+    "Are you taking any medicines or have known allergies?",
+    "Is the pain constant or does it come and go? Where exactly?",
+    "Any nausea, vomiting, or changes in bowel habits?",
+    "Have symptoms been getting worse, better, or staying the same?"
+  ]
+}

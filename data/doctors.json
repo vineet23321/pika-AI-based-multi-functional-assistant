@@ -1,0 +1,84 @@
+{
+  "specialties": [
+    {
+      "id": "general_physician",
+      "name": "General Physician",
+      "hi_name": "सामान्य चिकित्सक",
+      "symptoms": ["fever", "cough", "cold", "body pain", "weakness", "fatigue", "general checkup"],
+      "doctors": [
+        {"name": "Dr. Ramesh Gupta", "clinic": "City Care Clinic", "address": "123 Main Road, Near Bus Stand", "phone": "+91-98765-43210", "timing": "9 AM - 1 PM, 5 PM - 8 PM", "rating": 4.5},
+        {"name": "Dr. Priya Sharma", "clinic": "Sharma Health Center", "address": "45 Market Street, Block C", "phone": "+91-98765-43211", "timing": "10 AM - 2 PM, 4 PM - 7 PM", "rating": 4.7}
+      ]
+    },
+    {
+      "id": "cardiologist",
+      "name": "Cardiologist",
+      "hi_name": "हृदय रोग विशेषज्ञ",
+      "symptoms": ["chest pain", "heart attack", "breathing difficulty", "high bp", "palpitations", "chest tightness"],
+      "doctors": [
+        {"name": "Dr. Arun Verma", "clinic": "Heart Care Hospital", "address": "78 Hospital Road, Cardiac Wing", "phone": "+91-98765-43220", "timing": "9 AM - 3 PM", "rating": 4.8},
+        {"name": "Dr. Sunita Rao", "clinic": "Rao Cardiac Center", "address": "22 Green Avenue, 2nd Floor", "phone": "+91-98765-43221", "timing": "10 AM - 4 PM", "rating": 4.9}
+      ]
+    },
+    {
+      "id": "dermatologist",
+      "name": "Dermatologist",
+      "hi_name": "त्वचा विशेषज्ञ",
+      "symptoms": ["skin rash", "acne", "itching", "dandruff", "hair loss", "sunburn", "bruises"],
+      "doctors": [
+        {"name": "Dr. Neha Patel", "clinic": "Skin & Hair Clinic", "address": "56 Fashion Street, Suite 101", "phone": "+91-98765-43230", "timing": "11 AM - 6 PM", "rating": 4.6},
+        {"name": "Dr. Karan Mehta", "clinic": "Derma Care", "address": "89 Park Road, Block B", "phone": "+91-98765-43231", "timing": "10 AM - 5 PM", "rating": 4.4}
+      ]
+    },
+    {
+      "id": "dentist",
+      "name": "Dentist",
+      "hi_name": "दंत चिकित्सक",
+      "symptoms": ["toothache", "gum pain", "bleeding gums", "cavity", "bad breath", "jaw pain"],
+      "doctors": [
+        {"name": "Dr. Anil Joshi", "clinic": "Smile Dental Care", "address": "34 Dental Lane, 1st Floor", "phone": "+91-98765-43240", "timing": "9 AM - 1 PM, 4 PM - 8 PM", "rating": 4.7},
+        {"name": "Dr. Pooja Desai", "clinic": "Bright Teeth Clinic", "address": "67 City Center, Shop 12", "phone": "+91-98765-43241", "timing": "10 AM - 7 PM", "rating": 4.5}
+      ]
+    },
+    {
+      "id": "ent",
+      "name": "ENT Specialist",
+      "hi_name": "कान-नाक-गला विशेषज्ञ",
+      "symptoms": ["ear pain", "sore throat", "nose bleed", "hearing loss", "sinus", "throat dryness", "runny nose"],
+      "doctors": [
+        {"name": "Dr. Vikram Singh", "clinic": "ENT Care Center", "address": "90 Health Complex, 3rd Floor", "phone": "+91-98765-43250", "timing": "9 AM - 2 PM, 5 PM - 8 PM", "rating": 4.6},
+        {"name": "Dr. Meera Iyer", "clinic": "Iyer ENT Hospital", "address": "12 Lake View Road", "phone": "+91-98765-43251", "timing": "10 AM - 6 PM", "rating": 4.8}
+      ]
+    },
+    {
+      "id": "neurologist",
+      "name": "Neurologist",
+      "hi_name": "तंत्रिका विशेषज्ञ",
+      "symptoms": ["headache", "migraine", "dizziness", "numbness", "seizure", "memory loss", "tremors"],
+      "doctors": [
+        {"name": "Dr. Sanjay Khanna", "clinic": "Brain & Nerve Center", "address": "55 Neuro Tower, 4th Floor", "phone": "+91-98765-43260", "timing": "9 AM - 4 PM", "rating": 4.9},
+        {"name": "Dr. Kavita Nair", "clinic": "Nair Neuro Care", "address": "33 Hill Road, Near Metro", "phone": "+91-98765-43261", "timing": "10 AM - 5 PM", "rating": 4.7}
+      ]
+    },
+    {
+      "id": "gynecologist",
+      "name": "Gynecologist",
+      "hi_name": "स्त्री रोग विशेषज्ञ",
+      "symptoms": ["menstrual pain", "pregnancy nausea", "irregular periods", "pcos", "pelvic pain", "vaginal infection"],
+      "doctors": [
+        {"name": "Dr. Rekha Menon", "clinic": "Women's Health Clinic", "address": "21 Rose Garden, Block D", "phone": "+91-98765-43270", "timing": "10 AM - 1 PM, 4 PM - 7 PM", "rating": 4.8},
+        {"name": "Dr. Fatima Khan", "clinic": "Khan Maternity Center", "address": "44 Mother Care Road", "phone": "+91-98765-43271", "timing": "9 AM - 5 PM", "rating": 4.9}
+      ]
+    },
+    {
+      "id": "psychiatrist",
+      "name": "Psychiatrist",
+      "hi_name": "मनोचिकित्सक",
+      "symptoms": ["anxiety", "depression", "insomnia", "stress", "panic attack", "mood swings", "suicidal thoughts"],
+      "doctors": [
+        {"name": "Dr. Rajesh Malhotra", "clinic": "Mind Wellness Center", "address": "77 Peace Avenue, 2nd Floor", "phone": "+91-98765-43280", "timing": "11 AM - 7 PM", "rating": 4.7},
+        {"name": "Dr. Ananya Bose", "clinic": "Bose Mental Health Care", "address": "66 Harmony Lane", "phone": "+91-98765-43281", "timing": "10 AM - 6 PM", "rating": 4.8}
+      ]
+    }
+  ]
+}

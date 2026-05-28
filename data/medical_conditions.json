@@ -1,0 +1,979 @@
+{
+  "conditions": [
+    {
+      "name": "Fever",
+      "symptoms": [
+        "high temperature",
+        "chills",
+        "fever"
+      ],
+      "causes": [
+        "Infection"
+      ],
+      "treatment": [
+        "Paracetamol",
+        "rest"
+      ],
+      "advice": [
+        "Drink fluids"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Common Cold",
+      "symptoms": [
+        "sneezing",
+        "runny nose"
+      ],
+      "causes": [
+        "Virus"
+      ],
+      "treatment": [
+        "Rest",
+        "warm fluids"
+      ],
+      "advice": [
+        "Stay warm"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Flu",
+      "symptoms": [
+        "fever",
+        "body pain"
+      ],
+      "causes": [
+        "Influenza virus"
+      ],
+      "treatment": [
+        "Rest",
+        "fluids"
+      ],
+      "advice": [
+        "Avoid contact"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Headache",
+      "symptoms": [
+        "head pain"
+      ],
+      "causes": [
+        "Stress",
+        "dehydration"
+      ],
+      "treatment": [
+        "Pain reliever"
+      ],
+      "advice": [
+        "Rest"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Migraine",
+      "symptoms": [
+        "severe headache",
+        "nausea"
+      ],
+      "causes": [
+        "Triggers"
+      ],
+      "treatment": [
+        "Pain medicine"
+      ],
+      "advice": [
+        "Avoid triggers"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Cough",
+      "symptoms": [
+        "throat irritation",
+        "cough"
+      ],
+      "causes": [
+        "Infection"
+      ],
+      "treatment": [
+        "Cough syrup"
+      ],
+      "advice": [
+        "Warm fluids"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Sore Throat",
+      "symptoms": [
+        "pain while swallowing"
+      ],
+      "causes": [
+        "Infection"
+      ],
+      "treatment": [
+        "Gargle"
+      ],
+      "advice": [
+        "Warm water"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Stomach Pain",
+      "symptoms": [
+        "abdominal pain"
+      ],
+      "causes": [
+        "Gas",
+        "infection"
+      ],
+      "treatment": [
+        "Antacid"
+      ],
+      "advice": [
+        "Light food"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Diarrhea",
+      "symptoms": [
+        "loose stools"
+      ],
+      "causes": [
+        "Infection"
+      ],
+      "treatment": [
+        "ORS"
+      ],
+      "advice": [
+        "Hydration"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Constipation",
+      "symptoms": [
+        "hard stool"
+      ],
+      "causes": [
+        "Low fiber"
+      ],
+      "treatment": [
+        "Fiber food"
+      ],
+      "advice": [
+        "Drink water"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Vomiting",
+      "symptoms": [
+        "nausea"
+      ],
+      "causes": [
+        "Food poisoning"
+      ],
+      "treatment": [
+        "Fluids"
+      ],
+      "advice": [
+        "Rest"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Food Poisoning",
+      "symptoms": [
+        "vomiting",
+        "diarrhea"
+      ],
+      "causes": [
+        "Contaminated food"
+      ],
+      "treatment": [
+        "ORS"
+      ],
+      "advice": [
+        "Avoid outside food"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Acidity",
+      "symptoms": [
+        "burning chest"
+      ],
+      "causes": [
+        "Acid reflux"
+      ],
+      "treatment": [
+        "Antacid"
+      ],
+      "advice": [
+        "Avoid spicy food"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Gas",
+      "symptoms": [
+        "bloating"
+      ],
+      "causes": [
+        "Digestion issue"
+      ],
+      "treatment": [
+        "Antacid"
+      ],
+      "advice": [
+        "Eat slowly"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Back Pain",
+      "symptoms": [
+        "back discomfort"
+      ],
+      "causes": [
+        "Muscle strain"
+      ],
+      "treatment": [
+        "Pain relief"
+      ],
+      "advice": [
+        "Rest"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Neck Pain",
+      "symptoms": [
+        "neck stiffness"
+      ],
+      "causes": [
+        "Bad posture"
+      ],
+      "treatment": [
+        "Stretching"
+      ],
+      "advice": [
+        "Good posture"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Joint Pain",
+      "symptoms": [
+        "joint stiffness"
+      ],
+      "causes": [
+        "Arthritis"
+      ],
+      "treatment": [
+        "Pain relief"
+      ],
+      "advice": [
+        "Exercise"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Muscle Pain",
+      "symptoms": [
+        "body ache"
+      ],
+      "causes": [
+        "Overuse"
+      ],
+      "treatment": [
+        "Rest"
+      ],
+      "advice": [
+        "Warm compress"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Allergy",
+      "symptoms": [
+        "sneezing",
+        "itching"
+      ],
+      "causes": [
+        "Allergens"
+      ],
+      "treatment": [
+        "Antihistamine"
+      ],
+      "advice": [
+        "Avoid allergen"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Skin Rash",
+      "symptoms": [
+        "redness"
+      ],
+      "causes": [
+        "Allergy"
+      ],
+      "treatment": [
+        "Cream"
+      ],
+      "advice": [
+        "Avoid irritants"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Acne",
+      "symptoms": [
+        "pimples"
+      ],
+      "causes": [
+        "Hormones"
+      ],
+      "treatment": [
+        "Face wash"
+      ],
+      "advice": [
+        "Clean skin"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Sunburn",
+      "symptoms": [
+        "red skin"
+      ],
+      "causes": [
+        "Sun exposure"
+      ],
+      "treatment": [
+        "Aloe vera"
+      ],
+      "advice": [
+        "Avoid sun"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Dehydration",
+      "symptoms": [
+        "dry mouth"
+      ],
+      "causes": [
+        "Low water"
+      ],
+      "treatment": [
+        "Fluids"
+      ],
+      "advice": [
+        "Drink water"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "High Blood Pressure",
+      "symptoms": [
+        "headache"
+      ],
+      "causes": [
+        "Lifestyle"
+      ],
+      "treatment": [
+        "Medication"
+      ],
+      "advice": [
+        "Reduce salt"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Low Blood Pressure",
+      "symptoms": [
+        "dizziness"
+      ],
+      "causes": [
+        "Dehydration"
+      ],
+      "treatment": [
+        "Fluids"
+      ],
+      "advice": [
+        "Rest"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Diabetes",
+      "symptoms": [
+        "frequent urination"
+      ],
+      "causes": [
+        "High sugar"
+      ],
+      "treatment": [
+        "Medication"
+      ],
+      "advice": [
+        "Diet control"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Asthma",
+      "symptoms": [
+        "breathing difficulty"
+      ],
+      "causes": [
+        "Allergy"
+      ],
+      "treatment": [
+        "Inhaler"
+      ],
+      "advice": [
+        "Avoid dust"
+      ],
+      "emergency": true
+    },
+    {
+      "name": "Chest Pain",
+      "symptoms": [
+        "tight chest",
+        "chest pain"
+      ],
+      "causes": [
+        "Heart issue"
+      ],
+      "treatment": [
+        "Emergency"
+      ],
+      "advice": [
+        "Doctor immediately"
+      ],
+      "emergency": true
+    },
+    {
+      "name": "Anxiety",
+      "symptoms": [
+        "nervousness"
+      ],
+      "causes": [
+        "Stress"
+      ],
+      "treatment": [
+        "Relaxation"
+      ],
+      "advice": [
+        "Meditation"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Depression",
+      "symptoms": [
+        "sadness"
+      ],
+      "causes": [
+        "Mental health"
+      ],
+      "treatment": [
+        "Therapy"
+      ],
+      "advice": [
+        "Talk to someone"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Insomnia",
+      "symptoms": [
+        "no sleep"
+      ],
+      "causes": [
+        "Stress"
+      ],
+      "treatment": [
+        "Relaxation"
+      ],
+      "advice": [
+        "Sleep routine"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Ear Pain",
+      "symptoms": [
+        "ear ache"
+      ],
+      "causes": [
+        "Infection"
+      ],
+      "treatment": [
+        "Drops"
+      ],
+      "advice": [
+        "Doctor"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Eye Strain",
+      "symptoms": [
+        "eye pain"
+      ],
+      "causes": [
+        "Screen time"
+      ],
+      "treatment": [
+        "Rest"
+      ],
+      "advice": [
+        "20-20-20 rule"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Toothache",
+      "symptoms": [
+        "tooth pain"
+      ],
+      "causes": [
+        "Cavity"
+      ],
+      "treatment": [
+        "Pain relief"
+      ],
+      "advice": [
+        "Dentist"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Gum Pain",
+      "symptoms": [
+        "swelling"
+      ],
+      "causes": [
+        "Infection"
+      ],
+      "treatment": [
+        "Mouthwash"
+      ],
+      "advice": [
+        "Dentist"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Nose Bleed",
+      "symptoms": [
+        "bleeding"
+      ],
+      "causes": [
+        "Dry air"
+      ],
+      "treatment": [
+        "Pressure"
+      ],
+      "advice": [
+        "Rest"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Dizziness",
+      "symptoms": [
+        "lightheaded"
+      ],
+      "causes": [
+        "Low BP"
+      ],
+      "treatment": [
+        "Rest"
+      ],
+      "advice": [
+        "Drink fluids"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Fatigue",
+      "symptoms": [
+        "tiredness"
+      ],
+      "causes": [
+        "Stress"
+      ],
+      "treatment": [
+        "Rest"
+      ],
+      "advice": [
+        "Sleep"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Obesity",
+      "symptoms": [
+        "weight gain"
+      ],
+      "causes": [
+        "Diet"
+      ],
+      "treatment": [
+        "Exercise"
+      ],
+      "advice": [
+        "Healthy diet"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Weight Loss",
+      "symptoms": [
+        "low weight"
+      ],
+      "causes": [
+        "Nutrition"
+      ],
+      "treatment": [
+        "Diet"
+      ],
+      "advice": [
+        "Balanced food"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Cold Hands",
+      "symptoms": [
+        "cold fingers"
+      ],
+      "causes": [
+        "Circulation"
+      ],
+      "treatment": [
+        "Warm"
+      ],
+      "advice": [
+        "Exercise"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Sweating",
+      "symptoms": [
+        "excess sweat"
+      ],
+      "causes": [
+        "Heat"
+      ],
+      "treatment": [
+        "Cooling"
+      ],
+      "advice": [
+        "Hydration"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Hair Loss",
+      "symptoms": [
+        "falling hair"
+      ],
+      "causes": [
+        "Stress"
+      ],
+      "treatment": [
+        "Nutrition"
+      ],
+      "advice": [
+        "Healthy diet"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Dandruff",
+      "symptoms": [
+        "flakes"
+      ],
+      "causes": [
+        "Dry scalp"
+      ],
+      "treatment": [
+        "Shampoo"
+      ],
+      "advice": [
+        "Clean hair"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Itching",
+      "symptoms": [
+        "skin itch"
+      ],
+      "causes": [
+        "Allergy"
+      ],
+      "treatment": [
+        "Cream"
+      ],
+      "advice": [
+        "Avoid irritant"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Bruises",
+      "symptoms": [
+        "skin marks"
+      ],
+      "causes": [
+        "Injury"
+      ],
+      "treatment": [
+        "Ice"
+      ],
+      "advice": [
+        "Rest"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Cuts",
+      "symptoms": [
+        "bleeding"
+      ],
+      "causes": [
+        "Injury"
+      ],
+      "treatment": [
+        "Clean wound"
+      ],
+      "advice": [
+        "Bandage"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Burns",
+      "symptoms": [
+        "skin burn"
+      ],
+      "causes": [
+        "Heat"
+      ],
+      "treatment": [
+        "Cool water"
+      ],
+      "advice": [
+        "Doctor if severe"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Motion Sickness",
+      "symptoms": [
+        "nausea"
+      ],
+      "causes": [
+        "Travel"
+      ],
+      "treatment": [
+        "Medicine"
+      ],
+      "advice": [
+        "Fresh air"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Menstrual Pain",
+      "symptoms": [
+        "cramps"
+      ],
+      "causes": [
+        "Period"
+      ],
+      "treatment": [
+        "Pain relief"
+      ],
+      "advice": [
+        "Rest"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Pregnancy Nausea",
+      "symptoms": [
+        "morning sickness"
+      ],
+      "causes": [
+        "Hormones"
+      ],
+      "treatment": [
+        "Small meals"
+      ],
+      "advice": [
+        "Doctor"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Fever in Children",
+      "symptoms": [
+        "high temp"
+      ],
+      "causes": [
+        "Infection"
+      ],
+      "treatment": [
+        "Paracetamol"
+      ],
+      "advice": [
+        "Doctor"
+      ],
+      "emergency": true
+    },
+    {
+      "name": "Viral Infection",
+      "symptoms": [
+        "fever",
+        "body pain"
+      ],
+      "causes": [
+        "Virus"
+      ],
+      "treatment": [
+        "Rest"
+      ],
+      "advice": [
+        "Hydration"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Bloating",
+      "symptoms": [
+        "full stomach"
+      ],
+      "causes": [
+        "Gas"
+      ],
+      "treatment": [
+        "Antacid"
+      ],
+      "advice": [
+        "Light food"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Weakness",
+      "symptoms": [
+        "low energy"
+      ],
+      "causes": [
+        "Nutrition"
+      ],
+      "treatment": [
+        "Diet"
+      ],
+      "advice": [
+        "Rest"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Chills",
+      "symptoms": [
+        "cold feeling"
+      ],
+      "causes": [
+        "Fever"
+      ],
+      "treatment": [
+        "Warm rest"
+      ],
+      "advice": [
+        "Monitor"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Runny Nose",
+      "symptoms": [
+        "nasal discharge"
+      ],
+      "causes": [
+        "Cold"
+      ],
+      "treatment": [
+        "Steam"
+      ],
+      "advice": [
+        "Rest"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Sneezing",
+      "symptoms": [
+        "repeated sneeze"
+      ],
+      "causes": [
+        "Allergy"
+      ],
+      "treatment": [
+        "Antihistamine"
+      ],
+      "advice": [
+        "Avoid dust"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "Throat Dryness",
+      "symptoms": [
+        "dry throat"
+      ],
+      "causes": [
+        "Dehydration"
+      ],
+      "treatment": [
+        "Fluids"
+      ],
+      "advice": [
+        "Warm water"
+      ],
+      "emergency": false
+    },
+    {
+      "name": "General Pain",
+      "symptoms": [
+        "body pain"
+      ],
+      "causes": [
+        "Fatigue"
+      ],
+      "treatment": [
+        "Rest"
+      ],
+      "advice": [
+        "Hydration"
+      ],
+      "emergency": false
+    }
+  ]
+}

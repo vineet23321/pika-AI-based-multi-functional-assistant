@@ -1,0 +1,234 @@
+# PIKA Project - Complete Technical Documentation
+===========================================
+
+## 1. Project Overview
+PIKA is a **voice-activated AI health assistant** built as a full-stack web app. Key features:
+- Voice command processing (wake word "hello pika")
+- System control (open apps, screenshots, shutdown on Windows)
+- Medical Hub with symptom analysis, face recognition, diet/fitness info
+- Object detection from camera
+- Face recognition + emotion analysis + user profiles
+- Multi-language medical responses (EN/HI)
+
+**Run:** `npm start` → Opens http://localhost:8000
+
+**Architecture:** Node.js backend (HTTP+WS) ↔ Vanilla JS frontend (TF.js + face-api.js)
+
+---
+
+## 2. File Structure & Responsibilities
+
+```
+e:/Desktop/pika - Copy/
+├── server.js (CORE BACKEND - 700+ LOC)
+├── script.js (CORE FRONTEND VOICE/CAMERA - 400 LOC)
+├── medical-hub.js (HEALTH HUB + FACE RECOG - 500 LOC)
+├── health-hub-voice.js (IN-HUB VOICE ANALYSIS)
+├── medical_db.js (40+ MEDICAL CONDITIONS DB)
+├── index.html (MAIN UI)
+├── style.css + medical-hub.css (DARK GLOW THEME)
+├── data/*.json (DIET/FITNESS/FACE PROFILES)
+└── TODO*.md (DEVELOPMENT PROGRESS)
+```
+
+---
+
+## 3. Backend: server.js - COMPLETE FUNCTION BREAKDOWN
+
+### **Core Server Functions**
+```
+listenOnPort(port) - HTTP/WS server startup with auto port retry (8000→8010)
+  • Binds to localhost, handles static files (*.html/css/js/json)
+  • WebSocket for real-time voice commands
+  • Graceful SIGINT shutdown
+
+parseCommand(text, ws) - MAIN VOICE PARSER (200+ LOC)
+  • Normalizes input, matches commands.json triggers
+  • MEDICAL MODE toggle ("medical mode on/off")
+  • Language switch ("medical language hindi")
+  • Extracts: "search about X", "play Y", "close Z"
+  • Returns {type: 'speak/action/medical/question/confirm'}
+
+getMedicalResponse(ws, text, lang='en') - AI SYMPTOM ANALYSIS (150 LOC)
+  • Uses medical_db.js + Gemini API (fallback local)
+  • Context-aware (chat history per WS connection)
+  • Emergency detection (chest pain → urgent warnings)
+  • Hindi/English responses with disclaimers
+  • Prompt engineering for safe triage advice
+
+matchSymptoms(text) - SYMPTOM SCORING ALGORITHM
+  • Exact symptom match: +4 points
+  • Partial word match: +2 points
+  • Condition name match: +6 points
+  • Returns top 3 matches sorted by score
+
+runAction(action, arg) - SYSTEM EXECUTION (50+ actions)
+  • Windows-specific: notepad/Chrome/Excel/TaskMgr/shutdown
+  • taskkill /IM for app closing
+  • Chrome search/YouTube play URLs
+  • Screenshot (PowerShell bitmap capture)
+
+answerQuestion(query) - GENERAL Q&A FALLBACK
+  • DuckDuckGo Instant Answer API
+  • Wikipedia OpenSearch + summary
+  • Returns short first sentence(s)
+
+takeScreenshotWin() - WINDOWS SCREENSHOT
+  • PowerShell: Fullscreen bitmap → screenshots/*.png
+  • Async Promise result
+
+Supporting utils:
+- loadJSON() - Safe JSON file loader
+- normalize(text) - Lowercase + collapse spaces
+- medicalEmergencyHeuristic(text) - Regex for critical phrases
+- buildMedicalFallback() - Template responses when no Gemini
+```
+
+### **WS Message Handler (wss.on('connection'))**
+```
+• Parses JSON {type: 'command', text: "..."}
+• Routes: action/medical/question/confirm_execute
+• Async screenshot/show/delete handling
+• State per connection (medical mode, history, lang)
+```
+
+---
+
+## 4. Frontend Core: script.js - COMPLETE FUNCTION BREAKDOWN
+
+```
+connectWS() - PERSISTENT WEBSOCKET
+  • Auto-reconnect every 1.2s on close
+  • Handles 'speak'/confirm/deactivate from server
+  • Emits 'pika:medical' for Health Hub button toggle
+
+speak(text, onEnd?) - TTS ENGINE
+  • Stops mic during speech, resumes after
+  • Lang-aware (en-US/hi-IN/pa-IN/bn-IN)
+  • Updates character state (speaking → listening)
+
+safeStart/stopRecognition() - CONTINUOUS SPEECH-TO-TEXT
+  • Handles InvalidStateError retries (600ms)
+  • Live parsing on final results
+  • Error recovery loops
+
+handleCommandText(text) - VOICE ROUTER
+  • Wake: "hello pika" → activated state
+  • Off: "off" → idle
+  • Visual: "what's this?" → detectFromCamera()
+  • Emergencies → 'pika:emergency' event
+  • Forwards to WS
+
+detectFromCamera() - OBJECT DETECTION (COCO-SSD)
+  • Lazy-loads TF.js model
+  • Analyzes camera frame → speaks "This looks like [object]"
+  • Knowledge base for descriptions (phone/book/etc.)
+
+startCamera() - CAMERA INIT + RETRY
+  • getUserMedia({video: true})
+  • Polls videoWidth/Height ready (5s timeout)
+  • Status pill updates (Online/No video/Permission denied)
+
+checkStartupReady() - AUTO FACE SCAN
+  • Polls WS + camera ready
+  • Calls window.autoFaceScan() → Greets "Hello master [name]"
+
+Medical Hub events:
+- openMedicalHub() → Face scan + render
+- window.addEventListener('pika:medical') → Button show/hide
+```
+
+**Character States:** idle/listening/speaking/activated/medical (CSS animations + glows)
+
+---
+
+## 5. Health Hub: medical-hub.js - COMPLETE FUNCTION BREAKDOWN
+
+```
+**TABS:** symptoms/diet/fitness/meditation/face
+
+init() / renderMedHub() - TAB RENDERING SYSTEM
+  • Loads ALL data JSONs async
+  • Dynamic nav buttons + content switch
+  • MutationObserver for hub open
+
+renderTabContent(tab) - TAB-SPECIFIC HTML
+symptoms: search + medHubPredict() + followup questions
+diet: diet_plans.json cards
+fitness: workouts + YouTube links
+meditation: tips + short sessions
+face: LIVE CAMERA + controls + profiles list
+
+**FACE RECOGNITION SYSTEM (face-api.js - 0.22.2)**
+initFace() - MODEL + CAMERA INIT (200 LOC)
+  • Loads 4 models: tinyFaceDetector/landmark/recognition/expression
+  • getUserMedia(320x240 front camera)
+  • Live tracking loop (requestAnimationFrame)
+  • Canvas overlay (boxes + expressions)
+
+faceDetectDescriptor() - SINGLE FACE VECTOR
+  • Detects 1 face → 128D descriptor array
+
+faceRecognize() - MATCH PROFILES
+  • Euclidean distance < 0.6 threshold
+  • Returns best match or null
+
+autoFaceScan(callback) - STARTUP GREET (GLOBAL)
+  • Called by script.js on ready
+  • Speaks "Hello master [name]" or register prompt
+
+faceRun() - MAIN CONTROLS
+  • detect/register/recognize/emotion
+  • Saves {name, descriptor[], userData{}, image, ts}
+  • New face → prompt saveNewFace()
+  • Profiles: view/delete (localStorage sync)
+
+load/saveProfiles() - PERSISTENCE
+  • localStorage + fallback data/face-users.json
+  • JSON: {profiles: [{name,descriptor,userData,image,ts}], version}
+
+window.viewProfile(i), deleteProfile(i), saveNewFace()
+  • UI interactions + data ops
+```
+
+---
+
+## 6. Voice Health Assistant: health-hub-voice.js
+
+```
+initVoiceHealth() - HUB VOICE MODE
+  • Separate SpeechRecognition for hub
+  • Chat UI + history
+
+handleVoiceInput(event) - SYMPTOM ANALYSIS
+  • analyzeSymptoms() → Local condition matching
+  • Speaks response + adds to chat
+  • showEmergency() → Red alert + 108/112 buttons
+
+analyzeSymptoms(text) - LOCAL MATCHING
+  • Scans medical_conditions.json
+  • Returns {response, emergency, condition}
+```
+
+---
+
+## 7. Data Files Explained
+
+**medical_db.js:** 60+ conditions `{name, symptoms[], causes[], treatment[], advice[], emergency}`
+**data/*.json:** Diet plans, fitness workouts/videos, meditation tips, followup questions
+**data/face-users.json:** `{"profiles":[{name,descriptor[128],userData,image,ts}], version}`
+
+---
+
+## 8. CSS Themes
+- **style.css:** Dark space theme + character glows + medical green overrides
+- **medical-hub.css:** Tabbed interface + cards + emergency alerts
+
+---
+
+## 9. TODO Status (All MAJOR FEATURES ✅)
+- Health Hub tabs + face recognition COMPLETE
+- Auto face scan + voice medical mode ✅
+- Button fixes + port handling ✅
+
+**Ready for demo!** `npm start` + "hello pika" + "medical mode"

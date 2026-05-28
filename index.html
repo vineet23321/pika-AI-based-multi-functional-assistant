@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PIKA</title>
+<link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="medical-hub.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.21.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.21.0/dist/tf.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">PIKA</span>
+        </div>
+        <div class="status">
+          <span class="status-label">Status</span>
+          <span id="statusText" class="status-text">Idle</span>
+        </div>
+        <span id="langBadge" class="lang-badge">EN</span>
+        <button type="button" id="btnMedicalHub" class="med-hub-bar-btn">🏥 Health Hub</button>
+        <button id="micBtn" class="mic-btn" type="button" aria-label="Microphone">
+
+          <span class="mic-icon"></span>
+          <span id="micBtnText">Start</span>
+        </button>
+      </header>
+
+      <main class="main">
+        <section class="character-panel">
+          <div id="character" class="character idle">
+            <div class="character-core">
+              <div class="eye left"></div>
+              <div class="eye right"></div>
+              <div class="spark s1"></div>
+              <div class="spark s2"></div>
+              <div class="spark s3"></div>
+            </div>
+            <div class="ring r1"></div>
+            <div class="ring r2"></div>
+            <div class="ring r3"></div>
+          </div>
+          <div class="hint">
+            Say <b>hello pika</b> to activate (one time), then any command. Say <b>off</b> to deactivate.
+            <br>Try friend chat: <b>"How are you?"</b> <b>"Tell me a joke"</b> <b>"Motivate me"</b> <b>"I am sad"</b>
+            <br>Say <b>"Change Language to Hindi"</b> or <b>"Speak in English"</b> to switch languages.
+          </div>
+        </section>
+
+        <aside class="side">
+          <section class="card">
+            <div class="card-header">
+              <h2>Camera</h2>
+              <span id="cameraStatus" class="pill">Starting…</span>
+            </div>
+            <video id="camera" class="camera" autoplay playsinline muted></video>
+          </section>
+
+          <section class="card logs-card">
+            <div class="card-header">
+              <h2>Logs</h2>
+              <div style="display:flex;gap:8px;">
+                <button id="stopSpeakBtn" class="link-btn" type="button">Stop</button>
+                <button id="clearLogsBtn" class="link-btn" type="button">Clear</button>
+              </div>
+            </div>
+            <div id="logs" class="logs"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <div id="medicalHub" class="med-hub-overlay" hidden inert>
+      <div class="med-hub-panel">
+        <div class="med-hub-head">
+          <h2 id="medHubTitle">🏥 Health Hub</h2>
+          <button type="button" class="med-hub-close" id="medHubClose" aria-label="Close">×</button>
+        </div>
+        <div class="med-hub-body">
+          <nav class="med-hub-nav" id="medHubNav" aria-label="Medical hub sections"></nav>
+          <div class="med-hub-stage" id="medHubStage"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="medicalEmergency" class="med-emergency-overlay" hidden>
+      <div class="med-emergency-card">
+        <h3>Emergency</h3>
+        <p class="med-em-note"></p>
+        <p class="med-muted">If this is life-threatening, call your local emergency number now.</p>
+        <a href="tel:112">112</a>
+        <a href="tel:108">108</a>
+        <div style="margin-top:12px">
+          <button type="button" class="med-hub-close" id="emerClose">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Image Generator Modal -->
+    <div id="imageGeneratorModal" class="img-gen-overlay" hidden style="display:none">
+      <div class="img-gen-panel">
+        <div class="img-gen-head">
+          <h3>🎨 AI Image Generator</h3>
+          <button type="button" class="img-gen-close" id="imgGenClose" aria-label="Close">×</button>
+        </div>
+        <div class="img-gen-body">
+          <div id="imgGenLoading" class="img-gen-loading" hidden>
+            <div class="img-gen-spinner"></div>
+            <p id="imgGenLoadingText">Generating your image...</p>
+          </div>
+          <div id="imgGenResult" class="img-gen-result" hidden>
+            <img id="imgGenImage" src="" alt="Generated image" />
+            <p id="imgGenPrompt" class="img-gen-prompt"></p>
+            <div class="img-gen-actions">
+              <button type="button" class="img-gen-btn" id="imgGenDownload">💾 Download</button>
+              <button type="button" class="img-gen-btn secondary" id="imgGenAgain">🔄 Generate Another</button>
+            </div>
+          </div>
+          <div id="imgGenError" class="img-gen-error" hidden>
+            <p>❌ Sorry, I could not generate the image right now.</p>
+            <button type="button" class="img-gen-btn" id="imgGenRetry">Try Again</button>
+          </div>
+          <div id="imgGenHint" class="img-gen-hint">
+            <p>💡 Say something like:</p>
+            <ul>
+              <li>"Generate image of a lion"</li>
+              <li>"Create image of a futuristic city"</li>
+              <li>"Make image of Iron Man"</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Face Registration Modal -->
+    <div id="faceRegisterModal" class="med-emergency-overlay" hidden style="z-index:2000;">
+      <div class="med-emergency-card" style="max-width:420px;width:90%;">
+        <h3>📷 Register Your Face</h3>
+        <div style="text-align:center;margin:12px 0;">
+          <video id="regVideo" width="280" height="210" autoplay muted playsinline style="border-radius:8px;background:#000;"></video>
+          <canvas id="regCanvas" width="280" height="210" style="display:none;"></canvas>
+          <p id="regStatus" class="med-muted" style="margin-top:6px;">Look at the camera...</p>
+        </div>
+        <div class="med-field">
+          <label>Name</label>
+          <input id="regName" placeholder="Your name">
+        </div>
+        <div class="med-field">
+          <label>Age</label>
+          <input id="regAge" type="number" placeholder="e.g. 25">
+        </div>
+        <div class="med-field">
+          <label>Blood Group</label>
+          <select id="regBlood">
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:14px;justify-content:center;">
+          <button class="med-btn" id="regSaveBtn" type="button">Save</button>
+          <button class="med-btn secondary" id="regCancelBtn" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="medical-hub.js"></script>
+    <script src="health-hub-voice.js"></script>
+  </body>
+</html>
+

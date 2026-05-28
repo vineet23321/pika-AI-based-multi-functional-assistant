@@ -1,0 +1,674 @@
+/* Medical Hub — Professional Healthcare Dashboard */
+
+.med-hub-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(3, 6, 14, 0.82);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 12px;
+  overflow: auto;
+}
+
+.med-hub-overlay[hidden] {
+  display: none !important;
+}
+
+.med-hub-panel {
+  width: min(1200px, 100%);
+  max-height: min(94vh, 940px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(12, 18, 34, 0.98), rgba(6, 10, 20, 0.96));
+  box-shadow: var(--shadow), 0 0 80px rgba(52, 211, 153, 0.08);
+  overflow: hidden;
+}
+
+.med-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(52, 211, 153, 0.06);
+}
+
+.med-hub-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: var(--medical-accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.med-hub-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.med-hub-close:hover {
+  background: rgba(52, 211, 153, 0.18);
+  transform: scale(1.05);
+}
+
+.med-hub-body {
+  display: grid;
+  grid-template-columns: minmax(200px, 240px) 1fr;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 860px) {
+  .med-hub-body {
+    grid-template-columns: 1fr;
+  }
+  .med-hub-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: 160px;
+    overflow-y: auto;
+  }
+  .med-hub-stage {
+    max-height: calc(94vh - 200px);
+  }
+}
+
+.med-hub-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  background: rgba(8, 12, 24, 0.6);
+}
+
+.med-hub-nav button {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.med-hub-nav button:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.med-hub-nav button.active {
+  color: var(--medical-accent);
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.1);
+  font-weight: 700;
+}
+
+.med-hub-stage {
+  padding: 18px;
+  overflow-y: auto;
+  max-height: min(76vh, 680px);
+}
+
+.med-section-title {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--medical-accent);
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+/* Dashboard Cards */
+.med-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.med-dash-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  background: rgba(6, 10, 20, 0.65);
+  transition: all 0.2s ease;
+}
+
+.med-dash-card:hover {
+  border-color: rgba(52, 211, 153, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.med-dash-card h4 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.med-dash-card .value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--medical-accent);
+}
+
+.med-dash-card .sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Forms */
+.med-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.med-field {
+  margin-bottom: 4px;
+}
+
+.med-field label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.med-field input,
+.med-field select,
+.med-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.med-field input:focus,
+.med-field select:focus,
+.med-field textarea:focus {
+  outline: none;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.med-field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.med-btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--medical-accent);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.med-btn:hover {
+  background: rgba(52, 211, 153, 0.22);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(52, 211, 153, 0.15);
+}
+
+.med-btn.secondary {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.med-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.med-btn.danger {
+  border-color: rgba(255, 77, 77, 0.5);
+  background: rgba(255, 77, 77, 0.12);
+  color: #ff8a8a;
+}
+
+.med-btn.danger:hover {
+  background: rgba(255, 77, 77, 0.2);
+}
+
+.med-btn.small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Cards */
+.med-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  background: rgba(6, 10, 20, 0.6);
+  margin-bottom: 14px;
+  transition: all 0.2s ease;
+}
+
+.med-card h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--accent2);
+}
+
+/* Tables */
+.med-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.med-table th {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.med-table td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text);
+}
+
+.med-table tr:hover td {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Emergency */
+.med-emergency-banner {
+  background: linear-gradient(90deg, rgba(255, 0, 0, 0.15), rgba(180, 0, 0, 0.1));
+  border: 1px solid rgba(255, 77, 77, 0.4);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  animation: emergencyPulse 2s infinite;
+}
+
+@keyframes emergencyPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 77, 77, 0); }
+  50% { box-shadow: 0 0 20px rgba(255, 77, 77, 0.2); }
+}
+
+.med-emergency-banner h3 {
+  color: #ff6b6b;
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+/* Progress bars */
+.med-progress-wrap {
+  margin: 8px 0;
+}
+
+.med-progress {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.med-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--medical-accent), rgba(52, 211, 153, 0.4));
+  transition: width 0.4s ease;
+}
+
+/* Lists */
+.med-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.med-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.med-list li strong {
+  color: var(--text);
+}
+
+/* Hospital / Doctor cards */
+.med-place-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(6, 10, 20, 0.55);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.med-place-card h5 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.med-place-card .meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.med-place-card .badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.1);
+  color: var(--medical-accent);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  white-space: nowrap;
+}
+
+.med-place-card .badge.emergency {
+  background: rgba(255, 77, 77, 0.1);
+  color: #ff8a8a;
+  border-color: rgba(255, 77, 77, 0.35);
+}
+
+/* Toggle switch */
+.med-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.med-toggle-switch {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: 1px solid var(--border);
+}
+
+.med-toggle-switch.on {
+  background: var(--medical-accent);
+}
+
+.med-toggle-switch::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s;
+}
+
+.med-toggle-switch.on::after {
+  transform: translateX(20px);
+}
+
+/* Report print */
+.med-rx-print {
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font-family: Georgia, serif;
+  margin-top: 12px;
+}
+
+/* Emergency overlay */
+.med-emergency-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(80, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.med-emergency-overlay[hidden] {
+  display: none !important;
+}
+
+.med-emergency-card {
+  max-width: 460px;
+  width: 100%;
+  padding: 28px;
+  border-radius: 20px;
+  background: #1a0a0a;
+  border: 2px solid #ff4444;
+  color: #fff;
+  text-align: center;
+  animation: emergencySlide 0.3s ease;
+}
+
+@keyframes emergencySlide {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.med-emergency-card h3 {
+  margin: 0 0 14px;
+  color: #ff6666;
+  font-size: 22px;
+}
+
+.med-emergency-card a {
+  display: inline-block;
+  margin: 8px 6px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #ff4444;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.med-emergency-card a:hover {
+  background: #ff6666;
+  transform: scale(1.05);
+}
+
+.med-muted {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* Chat */
+.med-chat-log {
+  height: 200px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.med-chat-msg {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.med-chat-msg.user {
+  background: rgba(52, 211, 153, 0.15);
+  margin-left: auto;
+  max-width: 80%;
+  text-align: right;
+}
+
+.med-chat-msg.bot {
+  background: rgba(255, 255, 255, 0.06);
+  max-width: 80%;
+}
+
+/* Grid layouts */
+.med-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.med-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+/* Face video */
+.face-video {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 12px;
+  background: #000;
+}
+
+.profile-thumb {
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Scrollbar */
+.med-hub-stage::-webkit-scrollbar {
+  width: 8px;
+}
+
+.med-hub-stage::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.med-hub-stage::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 999px;
+}
+
+/* Light mode override */
+body.light-mode .med-hub-panel {
+  background: linear-gradient(165deg, rgba(245, 248, 255, 0.98), rgba(235, 240, 250, 0.96));
+  border-color: rgba(0,0,0,0.08);
+}
+
+body.light-mode .med-hub-stage,
+body.light-mode .med-hub-nav {
+  color: #1a1a2e;
+}
+
+body.light-mode .med-hub-nav button {
+  color: #555;
+}
+
+body.light-mode .med-hub-nav button.active {
+  background: rgba(52, 211, 153, 0.15);
+  color: #0a8f5e;
+}
+
+body.light-mode .med-dash-card,
+body.light-mode .med-card,
+body.light-mode .med-place-card {
+  background: rgba(255,255,255,0.7);
+  border-color: rgba(0,0,0,0.08);
+}
+
+body.light-mode .med-field input,
+body.light-mode .med-field select,
+body.light-mode .med-field textarea {
+  background: rgba(0,0,0,0.04);
+  color: #1a1a2e;
+  border-color: rgba(0,0,0,0.12);
+}
+
+/* Responsive */
+@media (max-width: 560px) {
+  .med-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .med-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .med-hub-panel {
+    border-radius: 14px;
+    margin: 4px;
+  }
+}
+
+/* Print styles for reports */
+@media print {
+  .med-hub-overlay {
+    position: static;
+    background: #fff;
+  }
+  .med-hub-nav, .med-hub-head, .med-hub-close {
+    display: none !important;
+  }
+  .med-hub-panel {
+    box-shadow: none;
+    border: none;
+    max-height: none;
+  }
+  .med-hub-stage {
+    max-height: none;
+    overflow: visible;
+  }
+}

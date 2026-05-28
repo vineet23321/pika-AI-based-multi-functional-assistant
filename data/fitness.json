@@ -1,0 +1,35 @@
+{
+  "steps_goal": 8000,
+  "workouts": [
+    {
+      "name": "Beginner full body",
+      "minutes": 20,
+      "steps": ["5 min brisk walk warm-up", "10 bodyweight squats × 2", "Push-ups or wall push-ups × 10 × 2", "Plank 20–40s × 2", "Cool-down stretch"]
+    },
+    {
+      "name": "Desk break",
+      "minutes": 8,
+      "steps": ["Neck rolls", "Shoulder shrugs", "Standing march 2 min", "Torso twists", "Walk to water station"]
+    },
+    {
+      "name": "Light cardio",
+      "minutes": 25,
+      "steps": ["Warm-up walk 5 min", "15 min steady walk or cycle", "Cool down + calf stretch"]
+    }
+  ],
+  "video_links": [
+    { "label": "NIH: Go4Life sample exercises", "url": "https://www.youtube.com/results?search_query=NIH+Go4Life+exercises" },
+    { "label": "Low impact cardio (search)", "url": "https://www.youtube.com/results?search_query=low+impact+cardio+for+beginners" },
+    { "label": "Stretching routine (search)", "url": "https://www.youtube.com/results?search_query=full+body+stretch+10+minutes" }
+  ],
+  "youtube_embeds": [
+    {
+      "title": "10-minute full body stretch (YouTube)",
+      "video_id": "s-7lyvblFNI"
+    },
+    {
+      "title": "Low impact standing workout (YouTube)",
+      "video_id": "UItWltVDDmA"
+    }
+  ]
+}

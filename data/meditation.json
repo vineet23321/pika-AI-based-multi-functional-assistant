@@ -1,0 +1,35 @@
+{
+  "stress_tips": [
+    "Take 4 slow breaths: in 4 counts, hold 2, out 6—repeat 3 times.",
+    "Name 3 things you see and 2 you hear to ground attention.",
+    "Step away from the screen for 2 minutes and drink water.",
+    "Tense and release shoulders and jaw for 10 seconds each.",
+    "If worry loops, write one sentence about the worry, then one doable next step."
+  ],
+  "mood_prompts": [
+    "Rate mood 1–5 today and one small thing that went okay.",
+    "Notice body tension; choose one area to relax on purpose.",
+    "Text or call one supportive person briefly.",
+    "Spend 5 minutes outside or near daylight if possible."
+  ],
+  "meditation_short": [
+    "Sit comfortably. Follow the breath at the nose for 2 minutes—when distracted, return gently.",
+    "Body scan: feet to head, 20 seconds per region, soft attention only.",
+    "Listen to ambient sound without labeling it—30 seconds at a time."
+  ],
+  "disclaimer": "Not therapy or diagnosis. If you feel unsafe or hopeless, contact local crisis services or a mental health professional.",
+  "anxiety_phrases": [
+    "anxious",
+    "anxiety",
+    "panic",
+    "can't sleep",
+    "cant sleep",
+    "worried",
+    "nervous",
+    "overwhelmed",
+    "stressed",
+    "चिंता",
+    "घबराहट",
+    "बेचैनी"
+  ]
+}

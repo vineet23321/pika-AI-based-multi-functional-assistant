@@ -1,0 +1,336 @@
+{
+  "who are you": {
+    "type": "speak",
+    "response": "Myself PIKA, an AI assistant bot developed by Vineet, a BCA student from Graphic Era Hill University."
+  },
+  "what can you do": {
+    "type": "speak",
+    "response": "I am PIKA, a voice-activated AI health assistant. I can: 1) Answer your questions using Wikipedia and AI on any subject like maths, science, history, or computers, 2) Generate AI images from voice commands—just say generate image of anything you imagine, 3) Control your system—open apps like Chrome, Notepad, Word, Excel, PowerPoint, Calculator, Paint, CMD, Task Manager, and Settings, 4) Search Google and play YouTube videos, 5) Take, show, and delete screenshots, 6) Give weather updates for any city, 7) Provide medical advice and symptom analysis with a full Health Hub including diet, fitness, and meditation tips, 8) Recognize faces and detect emotions, 9) Chat with you as a friendly companion, 10) Tell the time, date, and system information, and 11) Lock, restart, or shut down your PC. Just say 'hello pika' to wake me up!"
+  },
+  "what you can do": {
+    "type": "speak",
+    "response": "I am PIKA, a voice-activated AI health assistant. I can: 1) Answer your questions using Wikipedia and AI on any subject like maths, science, history, or computers, 2) Generate AI images from voice commands—just say generate image of anything you imagine, 3) Control your system—open apps like Chrome, Notepad, Word, Excel, PowerPoint, Calculator, Paint, CMD, Task Manager, and Settings, 4) Search Google and play YouTube videos, 5) Take, show, and delete screenshots, 6) Give weather updates for any city, 7) Provide medical advice and symptom analysis with a full Health Hub including diet, fitness, and meditation tips, 8) Recognize faces and detect emotions, 9) Chat with you as a friendly companion, 10) Tell the time, date, and system information, and 11) Lock, restart, or shut down your PC. Just say 'hello pika' to wake me up!"
+  },
+  "what are your features": {
+    "type": "speak",
+    "response": "I am PIKA, a voice-activated AI health assistant. I can: 1) Answer your questions using Wikipedia and AI on any subject like maths, science, history, or computers, 2) Generate AI images from voice commands—just say generate image of anything you imagine, 3) Control your system—open apps like Chrome, Notepad, Word, Excel, PowerPoint, Calculator, Paint, CMD, Task Manager, and Settings, 4) Search Google and play YouTube videos, 5) Take, show, and delete screenshots, 6) Give weather updates for any city, 7) Provide medical advice and symptom analysis with a full Health Hub including diet, fitness, and meditation tips, 8) Recognize faces and detect emotions, 9) Chat with you as a friendly companion, 10) Tell the time, date, and system information, and 11) Lock, restart, or shut down your PC. Just say 'hello pika' to wake me up!"
+  },
+  "off": {
+    "type": "speak",
+    "response": "Pika deactivated."
+  },
+  "open google chrome": {
+    "type": "action",
+    "action": "open_chrome_google",
+    "response": "Opening Google Chrome."
+  },
+  "open google": {
+    "type": "action",
+    "action": "open_google",
+    "response": "Opening Google."
+  },
+  "open youtube": {
+    "type": "action",
+    "action": "open_youtube",
+    "response": "Opening YouTube."
+  },
+  "open notepad": {
+    "type": "action",
+    "action": "open_notepad",
+    "response": "Opening Notepad."
+  },
+  "open file explorer": {
+    "type": "action",
+    "action": "open_explorer",
+    "response": "Opening File Explorer."
+  },
+  "open explorer": {
+    "type": "action",
+    "action": "open_explorer",
+    "response": "Opening File Explorer."
+  },
+  "open ms word": {
+    "type": "action",
+    "action": "open_word",
+    "response": "Opening Microsoft Word."
+  },
+  "open microsoft word": {
+    "type": "action",
+    "action": "open_word",
+    "response": "Opening Microsoft Word."
+  },
+  "open word": {
+    "type": "action",
+    "action": "open_word",
+    "response": "Opening Microsoft Word."
+  },
+  "open excel": {
+    "type": "action",
+    "action": "open_excel",
+    "response": "Opening Microsoft Excel."
+  },
+  "open microsoft excel": {
+    "type": "action",
+    "action": "open_excel",
+    "response": "Opening Microsoft Excel."
+  },
+  "open powerpoint": {
+    "type": "action",
+    "action": "open_powerpoint",
+    "response": "Opening Microsoft PowerPoint."
+  },
+  "open power point": {
+    "type": "action",
+    "action": "open_powerpoint",
+    "response": "Opening Microsoft PowerPoint."
+  },
+  "open microsoft powerpoint": {
+    "type": "action",
+    "action": "open_powerpoint",
+    "response": "Opening Microsoft PowerPoint."
+  },
+  "open calculator": {
+    "type": "action",
+    "action": "open_calculator",
+    "response": "Opening Calculator."
+  },
+  "open calc": {
+    "type": "action",
+    "action": "open_calculator",
+    "response": "Opening Calculator."
+  },
+  "open paint": {
+    "type": "action",
+    "action": "open_paint",
+    "response": "Opening Paint."
+  },
+  "open cmd": {
+    "type": "action",
+    "action": "open_cmd",
+    "response": "Opening Command Prompt."
+  },
+  "open command prompt": {
+    "type": "action",
+    "action": "open_cmd",
+    "response": "Opening Command Prompt."
+  },
+  "open powershell": {
+    "type": "action",
+    "action": "open_powershell",
+    "response": "Opening PowerShell."
+  },
+  "open control panel": {
+    "type": "action",
+    "action": "open_control_panel",
+    "response": "Opening Control Panel."
+  },
+  "open settings": {
+    "type": "action",
+    "action": "open_settings",
+    "response": "Opening Settings."
+  },
+  "open task manager": {
+    "type": "action",
+    "action": "open_task_manager",
+    "response": "Opening Task Manager."
+  },
+  "take screenshot": {
+    "type": "action",
+    "action": "take_screenshot",
+    "response": "Screenshot taken."
+  },
+  "take screen shot": {
+    "type": "action",
+    "action": "take_screenshot",
+    "response": "Screenshot taken."
+  },
+  "show last screenshot": {
+    "type": "action",
+    "action": "show_last_screenshot",
+    "response": "Showing the last screenshot."
+  },
+  "show screenshot": {
+    "type": "action",
+    "action": "show_last_screenshot",
+    "response": "Showing the last screenshot."
+  },
+  "delete screenshot": {
+    "type": "action",
+    "action": "delete_screenshot",
+    "response": "Last screenshot deleted."
+  },
+  "delete last screenshot": {
+    "type": "action",
+    "action": "delete_screenshot",
+    "response": "Last screenshot deleted."
+  },
+  "remove screenshot": {
+    "type": "action",
+    "action": "delete_screenshot",
+    "response": "Screenshot removed."
+  },
+  "what time is it": {
+    "type": "info",
+    "info": "time"
+  },
+  "time": {
+    "type": "info",
+    "info": "time"
+  },
+  "what is today's date": {
+    "type": "info",
+    "info": "date"
+  },
+  "today's date": {
+    "type": "info",
+    "info": "date"
+  },
+  "date": {
+    "type": "info",
+    "info": "date"
+  },
+  "what month is it": {
+    "type": "info",
+    "info": "month"
+  },
+  "month": {
+    "type": "info",
+    "info": "month"
+  },
+  "system information": {
+    "type": "info",
+    "info": "system_information"
+  },
+  "shutdown": {
+    "type": "confirm",
+    "action": "shutdown",
+    "confirmText": "Are you sure you want to shut down?"
+  },
+  "restart": {
+    "type": "confirm",
+    "action": "restart",
+    "confirmText": "Are you sure you want to restart?"
+  },
+  "lock": {
+    "type": "confirm",
+    "action": "lock",
+    "confirmText": "Are you sure you want to lock the system?"
+  },
+  "scan face": {
+    "type": "action",
+    "action": "scan_face",
+    "response": "Scanning face..."
+  },
+  "scan face new": {
+    "type": "action",
+    "action": "scan_face_new",
+    "response": "Registering new face..."
+  },
+  "show data": {
+    "type": "action",
+    "action": "show_data",
+    "response": "Showing your data"
+  },
+  "show my data": {
+    "type": "action",
+    "action": "show_data",
+    "response": "Showing your data"
+  },
+  "tell me a joke": {
+    "type": "speak",
+    "response": "Why don't scientists trust atoms? Because they make up everything!"
+  },
+  "motivate me": {
+    "type": "speak",
+    "response": "You are capable of amazing things. Keep going!"
+  },
+  "i love you": {
+    "type": "speak",
+    "response": "Aww, that means the world to me! You're pretty amazing yourself."
+  },
+  "weather": {
+    "type": "speak",
+    "response": "Please tell me the city name. For example, say tell weather of Delhi."
+  },
+  "who is elon musk": {
+    "type": "question",
+    "text": "who is elon musk"
+  },
+  "who is narendra modi": {
+    "type": "question",
+    "text": "who is narendra modi"
+  },
+  "what is photosynthesis": {
+    "type": "question",
+    "text": "what is photosynthesis"
+  },
+  "what is the taj mahal": {
+    "type": "question",
+    "text": "what is the taj mahal"
+  },
+  "where is india": {
+    "type": "question",
+    "text": "where is india"
+  },
+  "how does electricity work": {
+    "type": "question",
+    "text": "how does electricity work"
+  },
+  "tell me about the moon": {
+    "type": "question",
+    "text": "tell me about the moon"
+  },
+  "explain gravity": {
+    "type": "question",
+    "text": "explain gravity"
+  },
+  "who invented the telephone": {
+    "type": "question",
+    "text": "who invented the telephone"
+  },
+  "what is artificial intelligence": {
+    "type": "question",
+    "text": "what is artificial intelligence"
+  },
+  "who wrote the national anthem": {
+    "type": "question",
+    "text": "who wrote the national anthem"
+  },
+  "what is python programming": {
+    "type": "question",
+    "text": "what is python programming"
+  },
+  "who is the president of india": {
+    "type": "question",
+    "text": "who is the president of india"
+  },
+  "what is the capital of france": {
+    "type": "question",
+    "text": "what is the capital of france"
+  },
+  "how tall is mount everest": {
+    "type": "question",
+    "text": "how tall is mount everest"
+  },
+  "what is blockchain": {
+    "type": "question",
+    "text": "what is blockchain"
+  },
+  "who discovered penicillin": {
+    "type": "question",
+    "text": "who discovered penicillin"
+  },
+  "what is the speed of light": {
+    "type": "question",
+    "text": "what is the speed of light"
+  },
+  "who was albert einstein": {
+    "type": "question",
+    "text": "who was albert einstein"
+  },
+  "what is the covid 19": {
+    "type": "question",
+    "text": "what is the covid 19"
+  }
+}
+

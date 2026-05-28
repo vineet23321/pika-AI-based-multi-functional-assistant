@@ -1,0 +1,52 @@
+{
+  "daily_tips": [
+    "Drink at least 8 glasses of water every day.",
+    "Take a 10-minute walk after meals to aid digestion.",
+    "Wash your hands frequently to prevent infections.",
+    "Get 7-8 hours of sleep for optimal recovery.",
+    "Eat a rainbow of vegetables for diverse nutrients.",
+    "Limit screen time before bed for better sleep quality.",
+    "Practice deep breathing for 2 minutes when stressed.",
+    "Stretch for 5 minutes every morning to improve flexibility.",
+    "Replace sugary snacks with fruits or nuts.",
+    "Maintain good posture while sitting and working."
+  ],
+  "seasonal_prevention": {
+    "summer": [
+      "Stay hydrated with ORS and coconut water.",
+      "Avoid direct sun exposure between 11 AM and 3 PM.",
+      "Wear light-colored, loose cotton clothing.",
+      "Use sunscreen SPF 30+ when outdoors.",
+      "Watch for signs of heat stroke: dizziness, nausea, confusion."
+    ],
+    "monsoon": [
+      "Drink boiled or filtered water only.",
+      "Avoid street food and raw salads.",
+      "Use mosquito repellent to prevent dengue and malaria.",
+      "Keep surroundings dry to prevent fungal infections.",
+      "Dry feet thoroughly after getting wet."
+    ],
+    "winter": [
+      "Moisturize skin to prevent dryness and cracking.",
+      "Get flu vaccine if recommended by doctor.",
+      "Wear warm layers to maintain body temperature.",
+      "Use humidifier indoors to prevent respiratory dryness.",
+      "Exercise indoors if air quality is poor."
+    ]
+  },
+  "immunity_boosting": [
+    "Include turmeric and ginger in your daily diet.",
+    "Consume vitamin C rich foods: citrus, amla, bell peppers.",
+    "Eat probiotics like yogurt for gut health.",
+    "Get 15 minutes of morning sunlight for vitamin D.",
+    "Include nuts and seeds for zinc and healthy fats."
+  ],
+  "preventive_care": [
+    "Get annual health check-ups after age 30.",
+    "Monitor blood pressure monthly if above 120/80.",
+    "Check blood sugar yearly if you have family history of diabetes.",
+    "Get dental check-ups every 6 months.",
+    "Do self-breast / testicular examination monthly."
+  ]
+}
+

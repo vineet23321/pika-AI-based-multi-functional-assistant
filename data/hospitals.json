@@ -1,0 +1,90 @@
+{
+  "hospitals": [
+    {
+      "name": "City General Hospital",
+      "type": "hospital",
+      "address": "1 Hospital Road, City Center",
+      "phone": "+91-112-3456789",
+      "emergency_level": 5,
+      "specialties": ["Emergency", "Cardiology", "Trauma", "ICU"],
+      "distance_km": 2.5,
+      "open_24h": true
+    },
+    {
+      "name": "Apollo Emergency Center",
+      "type": "hospital",
+      "address": "45 Main Highway, Near Flyover",
+      "phone": "+91-112-3456790",
+      "emergency_level": 5,
+      "specialties": ["Emergency", "Cardiac Care", "Stroke Unit"],
+      "distance_km": 3.8,
+      "open_24h": true
+    },
+    {
+      "name": "Green Life Clinic",
+      "type": "clinic",
+      "address": "12 Market Street, Block A",
+      "phone": "+91-112-3456800",
+      "emergency_level": 2,
+      "specialties": ["General Medicine", "Pediatrics", "Vaccination"],
+      "distance_km": 1.2,
+      "open_24h": false
+    },
+    {
+      "name": "Sunrise Medical Center",
+      "type": "clinic",
+      "address": "78 Park Avenue, 2nd Floor",
+      "phone": "+91-112-3456810",
+      "emergency_level": 3,
+      "specialties": ["General Medicine", "Orthopedics", "Physiotherapy"],
+      "distance_km": 4.1,
+      "open_24h": false
+    },
+    {
+      "name": "MedPlus Pharmacy",
+      "type": "pharmacy",
+      "address": "23 Shopping Complex, Shop 5",
+      "phone": "+91-112-3456820",
+      "emergency_level": 1,
+      "specialties": ["Medicines", "First Aid", "Health Supplements"],
+      "distance_km": 0.8,
+      "open_24h": true
+    },
+    {
+      "name": "Apollo Pharmacy",
+      "type": "pharmacy",
+      "address": "56 Bus Stand Road",
+      "phone": "+91-112-3456830",
+      "emergency_level": 1,
+      "specialties": ["Medicines", "Surgical Items", "Home Care"],
+      "distance_km": 1.5,
+      "open_24h": false
+    },
+    {
+      "name": "City Trauma & Emergency",
+      "type": "emergency_center",
+      "address": "99 Expressway Exit 4",
+      "phone": "+91-112-3456840",
+      "emergency_level": 5,
+      "specialties": ["Trauma", "Burns", "Poisoning", "Accident"],
+      "distance_km": 5.2,
+      "open_24h": true
+    },
+    {
+      "name": "Mother & Child Hospital",
+      "type": "hospital",
+      "address": "33 Mother Care Lane",
+      "phone": "+91-112-3456850",
+      "emergency_level": 4,
+      "specialties": ["Pediatrics", "Gynecology", "Neonatal ICU"],
+      "distance_km": 3.0,
+      "open_24h": true
+    }
+  ],
+  "ambulance_contacts": [
+    {"name": "National Emergency", "number": "112"},
+    {"name": "Ambulance", "number": "108"},
+    {"name": "City Ambulance", "number": "+91-98765-43000"},
+    {"name": "Private Ambulance", "number": "+91-98765-43001"}
+  ]
+}
